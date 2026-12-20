@@ -12,8 +12,9 @@
 
 import { fileURLToPath } from "node:url";
 import { CData, Constants, DOMBuilder, SAXParser, TextNode, XMLElement, XMLNode } from "typesxml";
+import { Generator } from "./Generator.js";
 import { Messages } from "./Messages.js";
-import { GeneratedLists, IndexEntry, IndexSeeRef, ListItem, Page, PageModel } from "./PageModel.js";
+import { GeneratedLists, IndexEntry, IndexSeeRef, ListItem, Page, PageModel, TocNode } from "./PageModel.js";
 
 interface RenderContext {
     page: Page;
@@ -129,12 +130,80 @@ export class Html5Writer {
     private uiLang: string;
     private shellName: string;
     private hasCustomCss: boolean;
+    private single: boolean;
+    private pagesByFile: Map<string, Page> = new Map<string, Page>();
 
-    constructor(model: PageModel, uiLang: string, shellName: string, hasCustomCss: boolean) {
+    constructor(model: PageModel, uiLang: string, shellName: string, hasCustomCss: boolean, single: boolean = false) {
         this.model = model;
         this.uiLang = uiLang;
         this.shellName = shellName;
         this.hasCustomCss = hasCustomCss;
+        this.single = single;
+        for (const page of model.pages) {
+            this.pagesByFile.set(page.fileName, page);
+        }
+    }
+
+    writeSingle(): string {
+        const sections: string[] = [];
+        let homeIndex: number = -1;
+        for (const page of this.model.pages) {
+            if (page.isEmpty() && page !== this.model.home) {
+                continue;
+            }
+            const context: RenderContext = { page: page, depth: 1, inTopic: false, cols: [], head: false, parent: undefined };
+            sections.push("<section class=\"chunk\" id=\"" + Html5Writer.escapeAttribute(Html5Writer.pageId(page)) + "\">\n" +
+                this.children(page.root, context) + "\n</section>");
+            if (page === this.model.home) {
+                homeIndex = sections.length - 1;
+            }
+        }
+        const toc: string = this.singleToc();
+        sections.splice(homeIndex + 1, 0, toc);
+        let html: string = "<!DOCTYPE html>\n<html lang=\"" + Html5Writer.escapeAttribute(this.model.lang) + "\">\n<head>\n<meta charset=\"utf-8\">\n" +
+            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n" + Generator.meta() +
+            "<title>" + Html5Writer.escapeText(this.model.title) + "</title>\n" +
+            "<link rel=\"stylesheet\" href=\"assets/webhelp.css\">\n";
+        if (this.hasCustomCss) {
+            html += "<link rel=\"stylesheet\" href=\"assets/custom.css\">\n";
+        }
+        return html + "</head>\n<body class=\"page single\">\n<main>\n" + sections.join("\n") + "\n</main>\n</body>\n</html>\n";
+    }
+
+    private singleToc(): string {
+        if (this.model.toc.length === 0) {
+            return "";
+        }
+        return "<nav class=\"single-toc\"><h1>" + Html5Writer.escapeText(Messages.get(this.uiLang, "contents")) + "</h1>" +
+            this.tocList(this.model.toc) + "</nav>";
+    }
+
+    private tocList(nodes: TocNode[]): string {
+        let html: string = "<ul>";
+        for (const node of nodes) {
+            html += "<li><a href=\"" + Html5Writer.escapeAttribute(this.tocTarget(node.href)) + "\">" + Html5Writer.escapeText(node.title) + "</a>" +
+                (node.children.length > 0 ? this.tocList(node.children) : "") + "</li>";
+        }
+        return html + "</ul>";
+    }
+
+    private tocTarget(href: string): string {
+        const hash: number = href.indexOf("#");
+        if (hash >= 0) {
+            return href.substring(hash);
+        }
+        let name: string = href.replace(/^topics\//, "");
+        try {
+            name = decodeURIComponent(name);
+        } catch {
+            name = href.replace(/^topics\//, "");
+        }
+        const page: Page | undefined = this.pagesByFile.get(name);
+        return page === undefined ? "#" : "#" + Html5Writer.pageId(page);
+    }
+
+    private static pageId(page: Page): string {
+        return "page-" + page.fileName.replace(/\.html$/, "").replace(/[^A-Za-z0-9_-]/g, "_");
     }
 
     write(page: Page): string {
@@ -146,7 +215,7 @@ export class Html5Writer {
             "if(window.parent!==window){window.parent.postMessage({webhelpPage:p},\"*\");}" +
             "else{location.replace(" + Html5Writer.jsString("../" + encodeURIComponent(this.shellName) + "#") + "+p);}})();";
         let html: string = "<!DOCTYPE html>\n<html lang=\"" + Html5Writer.escapeAttribute(lang) + "\">\n<head>\n<meta charset=\"utf-8\">\n" +
-            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n" +
+            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n" + Generator.meta() +
             "<title>" + Html5Writer.escapeText(page.title.length > 0 ? page.title : this.model.title) + "</title>\n" +
             "<link rel=\"stylesheet\" href=\"../assets/webhelp.css\">\n";
         if (this.hasCustomCss) {
@@ -437,7 +506,13 @@ export class Html5Writer {
             name = file;
         }
         const page: Page | undefined = this.model.byChunk.get(name.replace(/\.ditac$/, ""));
-        return page === undefined ? target : encodeURIComponent(page.fileName) + target;
+        if (page === undefined) {
+            return target;
+        }
+        if (this.single) {
+            return target.length > 0 ? target : "#" + Html5Writer.pageId(page);
+        }
+        return encodeURIComponent(page.fileName) + target;
     }
 
     private itemList(kind: string, items: ListItem[], context: RenderContext): string {
@@ -530,7 +605,8 @@ export class Html5Writer {
         for (const page of this.model.glossary) {
             const definition: XMLElement | undefined = page.topics[0].getChildren()
                 .find((child: XMLElement): boolean => Html5Writer.tokens(child).includes("glossentry/glossdef"));
-            html += "<dt><a href=\"" + Html5Writer.escapeAttribute(encodeURIComponent(page.fileName)) + "\">" + Html5Writer.escapeText(page.title) + "</a></dt>" +
+            const glossaryHref: string = this.single ? "#" + Html5Writer.pageId(page) : encodeURIComponent(page.fileName);
+            html += "<dt><a href=\"" + Html5Writer.escapeAttribute(glossaryHref) + "\">" + Html5Writer.escapeText(page.title) + "</a></dt>" +
                 "<dd>" + (definition === undefined ? "" : this.children(definition, context)) + "</dd>";
         }
         return html + "</dl>";
@@ -621,11 +697,14 @@ export class Html5Writer {
         if (decoded.endsWith(".ditac")) {
             const target: Page | undefined = this.model.byChunk.get(decoded.replace(/\.ditac$/, ""));
             if (target !== undefined) {
+                if (this.single) {
+                    return fragment.length > 0 ? fragment : "#" + Html5Writer.pageId(target);
+                }
                 return target === context.page ? fragment : encodeURIComponent(target.fileName) + fragment;
             }
             return fragment;
         }
-        return "../" + path + fragment;
+        return (this.single ? "" : "../") + path + fragment;
     }
 
     private relatedLinks(element: XMLElement, context: RenderContext): string {

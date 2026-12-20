@@ -18,6 +18,8 @@ export interface WebHelpOptions {
     ditaval?: string;
     lang?: string;
     docLang?: string;
+    single?: boolean;
+    clean?: boolean;
 }
 
 export interface WebHelpResult {

@@ -270,6 +270,35 @@ body.page main {
     padding: 1rem 1.6rem 3rem;
 }
 
+body.single {
+    height: auto;
+}
+
+body.single main {
+    max-width: none;
+    padding: 1rem 3rem 3rem;
+}
+
+body.single .title-page {
+    text-align: center;
+}
+
+body.single section.chunk ~ section.chunk {
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+}
+
+body.single .single-toc ul {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 1.3rem;
+}
+
+body.single .single-toc > ul {
+    padding-left: 0;
+}
+
 body.page h1, body.page h2, body.page h3, body.page h4, body.page h5, body.page h6 {
     line-height: 1.25;
     margin: 1.4em 0 0.5em;

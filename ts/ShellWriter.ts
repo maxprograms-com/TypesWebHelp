@@ -10,6 +10,7 @@
  *     Maxprograms - initial API and implementation
  *******************************************************************************/
 
+import { Generator } from "./Generator.js";
 import { Messages } from "./Messages.js";
 import { PageModel, TocNode } from "./PageModel.js";
 
@@ -38,7 +39,7 @@ export class ShellWriter {
         const homeLabel: string = ShellWriter.escape(Messages.get(this.uiLang, "home"));
         const title: string = ShellWriter.escape(this.model.title);
         let html: string = "<!DOCTYPE html>\n<html lang=\"" + ShellWriter.escape(this.model.lang) + "\">\n<head>\n<meta charset=\"utf-8\">\n" +
-            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>" + title + "</title>\n" +
+            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n" + Generator.meta() + "<title>" + title + "</title>\n" +
             "<link rel=\"stylesheet\" href=\"assets/webhelp.css\">\n";
         if (this.hasCustomCss) {
             html += "<link rel=\"stylesheet\" href=\"assets/custom.css\">\n";

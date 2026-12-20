@@ -55,23 +55,35 @@ export class WebHelpBuilder {
             const messages: string[] = new DitacRunner({ ...this.options, mapPath: mapPath, lang: uiLang }, workDir).run();
             const model: PageModel = new ModelLoader(workDir, mapPath, uiLang, this.options.docLang).load();
             mkdirSync(outputDir, { recursive: true });
-            rmSync(join(outputDir, "topics"), { recursive: true, force: true });
+            const single: boolean = this.options.single === true;
+            if (this.options.clean === true) {
+                for (const name of ["topics", "img", "toc.js", basename(mapPath, extname(mapPath)) + ".html"]) {
+                    rmSync(join(outputDir, name), { recursive: true, force: true });
+                }
+            }
             rmSync(join(outputDir, "assets"), { recursive: true, force: true });
             const assetsDir: string = join(outputDir, "assets");
-            const topicsDir: string = join(outputDir, "topics");
             mkdirSync(assetsDir, { recursive: true });
-            mkdirSync(topicsDir, { recursive: true });
             const resources: string = join(workDir, "img");
             if (existsSync(resources)) {
                 cpSync(resources, join(outputDir, "img"), { recursive: true, force: true });
             }
             copyFileSync(Assets.cssPath(), join(assetsDir, "webhelp.css"));
-            writeFileSync(join(assetsDir, "webhelp.js"), Assets.SCRIPT, "utf8");
             if (cssPath !== undefined) {
                 new CssProcessor(assetsDir, messages).process(cssPath, "custom.css");
             }
             const shellName: string = basename(mapPath, extname(mapPath)) + ".html";
             const hasCustomCss: boolean = cssPath !== undefined;
+            if (single) {
+                const singleFile: string = join(outputDir, shellName);
+                writeFileSync(singleFile, new Html5Writer(model, uiLang, shellName, hasCustomCss, true).writeSingle(), "utf8");
+                this.report("HTML file written to " + singleFile);
+                return { entryFile: singleFile, pages: [singleFile], messages: messages };
+            }
+            rmSync(join(outputDir, "topics"), { recursive: true, force: true });
+            const topicsDir: string = join(outputDir, "topics");
+            mkdirSync(topicsDir, { recursive: true });
+            writeFileSync(join(assetsDir, "webhelp.js"), Assets.SCRIPT, "utf8");
             const writer: Html5Writer = new Html5Writer(model, uiLang, shellName, hasCustomCss);
             const pages: string[] = [];
             for (const page of model.pages) {
