@@ -1,0 +1,47 @@
+{
+  "name": "typeswebhelp",
+  "version": "0.1.0",
+  "description": "Web Help generator for DITA maps",
+  "keywords": [
+    "dita",
+    "web help",
+    "documentation",
+    "typescript"
+  ],
+  "license": "EPL-1.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "typeswebhelp": "dist/typeswebhelp.js"
+  },
+  "files": [
+    "dist",
+    "resources"
+  ],
+  "engines": {
+    "node": ">=24.22"
+  },
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "make-executable": "node -e \"const fs=require('node:fs'); const p='dist/typeswebhelp.js'; if (fs.existsSync(p)) { try { fs.chmodSync(p, 0o755); } catch {} }\"",
+    "build": "npm run clean && tsc && npm run make-executable",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "css-tree": "^3.1.0",
+    "typesditac": "file:../TypesDitac",
+    "typesxml": "^2.9.0"
+  },
+  "devDependencies": {
+    "@types/css-tree": "^2.3.10",
+    "@types/node": "^24.19.5",
+    "typescript": "^7.1.2"
+  }
+}
