@@ -1,0 +1,24 @@
+{
+    "Messages": {
+        "search": "搜索",
+        "searchhint": "搜索帮助",
+        "noresults": "未找到结果",
+        "results": "结果",
+        "related": "相关链接",
+        "toggle": "显示或隐藏目录",
+        "home": "主页",
+        "note": "注释",
+        "tip": "提示",
+        "important": "重要",
+        "remember": "请记住",
+        "restriction": "限制",
+        "attention": "注意",
+        "caution": "小心",
+        "danger": "危险",
+        "warning": "警告",
+        "fastpath": "快速路径",
+        "notice": "通知",
+        "trouble": "故障排除",
+        "other": "注释"
+    }
+}

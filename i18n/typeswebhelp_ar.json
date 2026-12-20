@@ -1,0 +1,24 @@
+{
+    "Messages": {
+        "search": "بحث",
+        "searchhint": "البحث في التعليمات",
+        "noresults": "لم يتم العثور على نتائج",
+        "results": "النتائج",
+        "related": "روابط ذات صلة",
+        "toggle": "إظهار المحتويات أو إخفاؤها",
+        "home": "الصفحة الرئيسية",
+        "note": "ملاحظة",
+        "tip": "نصيحة",
+        "important": "مهم",
+        "remember": "تذكّر",
+        "restriction": "قيد",
+        "attention": "انتباه",
+        "caution": "تنبيه",
+        "danger": "خطر",
+        "warning": "تحذير",
+        "fastpath": "مسار سريع",
+        "notice": "إشعار",
+        "trouble": "مشكلة",
+        "other": "ملاحظة"
+    }
+}

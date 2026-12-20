@@ -1,0 +1,24 @@
+{
+    "Messages": {
+        "search": "Suchen",
+        "searchhint": "In der Hilfe suchen",
+        "noresults": "Keine Ergebnisse",
+        "results": "Ergebnisse",
+        "related": "Verwandte Links",
+        "toggle": "Inhalt ein- oder ausblenden",
+        "home": "Startseite",
+        "note": "Hinweis",
+        "tip": "Tipp",
+        "important": "Wichtig",
+        "remember": "Merken",
+        "restriction": "Einschränkung",
+        "attention": "Achtung",
+        "caution": "Vorsicht",
+        "danger": "Gefahr",
+        "warning": "Warnung",
+        "fastpath": "Schnellzugriff",
+        "notice": "Bekanntmachung",
+        "trouble": "Problem",
+        "other": "Hinweis"
+    }
+}

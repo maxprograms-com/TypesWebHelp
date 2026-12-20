@@ -10,7 +10,7 @@
  *     Maxprograms - initial API and implementation
  *******************************************************************************/
 
-import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, extname, join, resolve } from "node:path";
 import { Assets } from "./Assets.js";
@@ -20,18 +20,17 @@ import { Emitter } from "./Emitter.js";
 import { Html5Writer } from "./Html5Writer.js";
 import { ModelLoader } from "./ModelLoader.js";
 import type { PageModel } from "./PageModel.js";
+import { SearchIndexer } from "./SearchIndexer.js";
 import { ShellWriter } from "./ShellWriter.js";
 import type { WebHelpOptions, WebHelpResult } from "./WebHelpOptions.js";
 
 export class WebHelpBuilder {
 
     private options: WebHelpOptions;
-    private listener: ((message: string) => void) | undefined;
     private emitters: Emitter[] = [];
 
-    constructor(options: WebHelpOptions, listener?: (message: string) => void) {
+    constructor(options: WebHelpOptions) {
         this.options = options;
-        this.listener = listener;
     }
 
     addEmitter(emitter: Emitter): void {
@@ -48,16 +47,15 @@ export class WebHelpBuilder {
         if (cssPath !== undefined && !existsSync(cssPath)) {
             throw new Error("CSS file not found: " + cssPath);
         }
-        const uiLang: string = this.options.lang ?? WebHelpBuilder.systemLanguage();
+        const uiLang: string = this.options.lang ?? WebHelpBuilder.mapLanguage(mapPath) ?? "en";
         const workDir: string = mkdtempSync(join(tmpdir(), "typeswebhelp-"));
         try {
-            this.report("Processing " + mapPath);
             const messages: string[] = new DitacRunner({ ...this.options, mapPath: mapPath, lang: uiLang }, workDir).run();
-            const model: PageModel = new ModelLoader(workDir, mapPath, uiLang, this.options.docLang).load();
+            const model: PageModel = new ModelLoader(workDir, mapPath, uiLang).load();
             mkdirSync(outputDir, { recursive: true });
             const single: boolean = this.options.single === true;
             if (this.options.clean === true) {
-                for (const name of ["topics", "img", "toc.js", basename(mapPath, extname(mapPath)) + ".html"]) {
+                for (const name of ["topics", "img", "search", "toc.js", basename(mapPath, extname(mapPath)) + ".html"]) {
                     rmSync(join(outputDir, name), { recursive: true, force: true });
                 }
             }
@@ -77,7 +75,6 @@ export class WebHelpBuilder {
             if (single) {
                 const singleFile: string = join(outputDir, shellName);
                 writeFileSync(singleFile, new Html5Writer(model, uiLang, shellName, hasCustomCss, true).writeSingle(), "utf8");
-                this.report("HTML file written to " + singleFile);
                 return { entryFile: singleFile, pages: [singleFile], messages: messages };
             }
             rmSync(join(outputDir, "topics"), { recursive: true, force: true });
@@ -94,29 +91,34 @@ export class WebHelpBuilder {
                 writeFileSync(file, writer.write(page), "utf8");
                 pages.push(file);
             }
-            const shell: ShellWriter = new ShellWriter(model, uiLang, hasCustomCss);
+            const hasSearch: boolean = this.options.search !== false && new SearchIndexer(model, uiLang).write(outputDir);
+            if (this.options.search === false) {
+                rmSync(join(outputDir, SearchIndexer.DIRECTORY), { recursive: true, force: true });
+            }
+            const shell: ShellWriter = new ShellWriter(model, uiLang, hasCustomCss, hasSearch);
             const entryFile: string = join(outputDir, shellName);
             writeFileSync(entryFile, shell.writeShell(), "utf8");
             writeFileSync(join(outputDir, "toc.js"), shell.writeToc(), "utf8");
             for (const emitter of this.emitters) {
                 emitter.emit(model, outputDir);
             }
-            this.report("Web help written to " + entryFile);
             return { entryFile: entryFile, pages: pages, messages: messages };
         } finally {
             rmSync(workDir, { recursive: true, force: true });
         }
     }
 
-    private report(message: string): void {
-        if (this.listener !== undefined) {
-            this.listener(message);
+    private static mapLanguage(mapPath: string): string | undefined {
+        try {
+            const head: string = readFileSync(mapPath, "utf8")
+                .replace(/<!--[\s\S]*?-->/g, "")
+                .replace(/<\?[\s\S]*?\?>/g, "")
+                .replace(/<!DOCTYPE[^>\[]*(\[[\s\S]*?\])?[^>]*>/i, "");
+            const root: RegExpExecArray | null = /^\s*<[^\s>\/]+([^>]*)>/.exec(head);
+            const lang: RegExpExecArray | null = root === null ? null : /\sxml:lang\s*=\s*(["'])([^"']+)\1/.exec(root[1]);
+            return lang === null ? undefined : lang[2];
+        } catch {
+            return undefined;
         }
-    }
-
-    private static systemLanguage(): string {
-        const locale: string = Intl.DateTimeFormat().resolvedOptions().locale;
-        const dash: number = locale.indexOf("-");
-        return dash < 0 ? locale : locale.slice(0, dash);
     }
 }

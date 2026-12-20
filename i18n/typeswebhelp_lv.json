@@ -1,0 +1,24 @@
+{
+    "Messages": {
+        "search": "Meklēt",
+        "searchhint": "Meklēt palīdzībā",
+        "noresults": "Rezultāti nav atrasti",
+        "results": "Rezultāti",
+        "related": "Saistītās saites",
+        "toggle": "Rādīt vai paslēpt saturu",
+        "home": "Sākumlapa",
+        "note": "Piezīme",
+        "tip": "Padoms",
+        "important": "Svarīgi",
+        "remember": "Atcerieties",
+        "restriction": "Ierobežojums",
+        "attention": "Uzmanību",
+        "caution": "Piesardzība",
+        "danger": "Briesmas",
+        "warning": "Brīdinājums",
+        "fastpath": "Ātrais ceļš",
+        "notice": "Paziņojums",
+        "trouble": "Problēma",
+        "other": "Piezīme"
+    }
+}

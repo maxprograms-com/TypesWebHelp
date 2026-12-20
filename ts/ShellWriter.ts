@@ -25,8 +25,10 @@ export class ShellWriter {
     private model: PageModel;
     private uiLang: string;
     private hasCustomCss: boolean;
+    private hasSearch: boolean;
 
-    constructor(model: PageModel, uiLang: string, hasCustomCss: boolean) {
+    constructor(model: PageModel, uiLang: string, hasCustomCss: boolean, hasSearch: boolean) {
+        this.hasSearch = hasSearch;
         this.model = model;
         this.uiLang = uiLang;
         this.hasCustomCss = hasCustomCss;
@@ -48,7 +50,7 @@ export class ShellWriter {
             "<nav id=\"sidebar\" aria-label=\"" + contents + "\">\n" +
             "<div id=\"tabs\" role=\"tablist\">" +
             "<button type=\"button\" id=\"tab-contents\" role=\"tab\" aria-selected=\"true\" aria-controls=\"panel-contents\">" + contents + "</button>" +
-            "<button type=\"button\" id=\"tab-search\" role=\"tab\" aria-selected=\"false\" aria-controls=\"panel-search\" hidden>" + search + "</button>" +
+            "<button type=\"button\" id=\"tab-search\" role=\"tab\" aria-selected=\"false\" aria-controls=\"panel-search\"" + (this.hasSearch ? "" : " hidden") + ">" + search + "</button>" +
             "</div>\n" +
             "<div id=\"panel-contents\" class=\"tab-panel\" role=\"tabpanel\" aria-labelledby=\"tab-contents\"><ul id=\"toc\" role=\"tree\"></ul></div>\n" +
             "<div id=\"panel-search\" class=\"tab-panel\" role=\"tabpanel\" aria-labelledby=\"tab-search\" hidden></div>\n" +
@@ -58,7 +60,7 @@ export class ShellWriter {
             "<button type=\"button\" id=\"home\" aria-label=\"" + homeLabel + "\" title=\"" + homeLabel + "\"" + (this.model.home === undefined ? " hidden" : "") + "><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M2 8 8 2.5 14 8M3.5 7v6.5h9V7\"/></svg></button>" +
             "<span id=\"doc-title\"></span></div>\n" +
             "<iframe id=\"frame\" name=\"content\" title=\"" + title + "\"></iframe>\n</div>\n</div>\n" +
-            "<script src=\"toc.js\"></script>\n<script src=\"assets/webhelp.js\"></script>\n</body>\n</html>\n";
+            "<script src=\"toc.js\"></script>\n" + (this.hasSearch ? "<script src=\"search/index.js\"></script>\n" : "") + "<script src=\"assets/webhelp.js\"></script>\n</body>\n</html>\n";
         return html;
     }
 

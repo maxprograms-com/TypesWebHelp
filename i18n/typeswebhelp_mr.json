@@ -1,0 +1,24 @@
+{
+    "Messages": {
+        "search": "शोधा",
+        "searchhint": "मदतीमध्ये शोधा",
+        "noresults": "कोणतेही परिणाम आढळले नाहीत",
+        "results": "परिणाम",
+        "related": "संबंधित दुवे",
+        "toggle": "अनुक्रमणिका दाखवा किंवा लपवा",
+        "home": "मुख्यपृष्ठ",
+        "note": "टीप",
+        "tip": "सूचना",
+        "important": "महत्त्वाचे",
+        "remember": "लक्षात ठेवा",
+        "restriction": "निर्बंध",
+        "attention": "लक्ष द्या",
+        "caution": "सावधगिरी",
+        "danger": "धोका",
+        "warning": "इशारा",
+        "fastpath": "जलद मार्ग",
+        "notice": "सूचना",
+        "trouble": "समस्या",
+        "other": "टीप"
+    }
+}

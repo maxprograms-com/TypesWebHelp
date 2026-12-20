@@ -1,0 +1,24 @@
+{
+    "Messages": {
+        "search": "Cerca",
+        "searchhint": "Cerca a l'ajuda",
+        "noresults": "No s'ha trobat cap resultat",
+        "results": "Resultats",
+        "related": "Enllaços relacionats",
+        "toggle": "Mostra o amaga el contingut",
+        "home": "Pàgina d'inici",
+        "note": "Nota",
+        "tip": "Consell",
+        "important": "Important",
+        "remember": "Recorda",
+        "restriction": "Restricció",
+        "attention": "Atenció",
+        "caution": "Precaució",
+        "danger": "Perill",
+        "warning": "Advertència",
+        "fastpath": "Via ràpida",
+        "notice": "Avís",
+        "trouble": "Problema",
+        "other": "Nota"
+    }
+}

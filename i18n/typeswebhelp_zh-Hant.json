@@ -1,0 +1,24 @@
+{
+    "Messages": {
+        "search": "搜尋",
+        "searchhint": "搜尋說明",
+        "noresults": "找不到結果",
+        "results": "結果",
+        "related": "相關連結",
+        "toggle": "顯示或隱藏目錄",
+        "home": "首頁",
+        "note": "附註",
+        "tip": "提示",
+        "important": "重要",
+        "remember": "請記住",
+        "restriction": "限制",
+        "attention": "注意",
+        "caution": "小心",
+        "danger": "危險",
+        "warning": "警告",
+        "fastpath": "快速路徑",
+        "notice": "通知",
+        "trouble": "疑難排解",
+        "other": "附註"
+    }
+}

@@ -11,8 +11,10 @@
  *******************************************************************************/
 
 import { existsSync } from "node:fs";
-import { join } from "node:path";
-import { DiagnosticLog, I18n } from "typesditac";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { DiagnosticLog } from "typesditac";
+import { I18n } from "./I18n.js";
 
 export class Messages {
 
@@ -29,29 +31,9 @@ export class Messages {
         ["seealso", "seeAlso"]
     ]);
 
-    private static readonly OWN: Record<string, Record<string, string>> = {
-        en: {
-            search: "Search", related: "Related links", toggle: "Show or hide the contents", home: "Home page",
-            note: "Note", tip: "Tip", important: "Important", remember: "Remember", restriction: "Restriction",
-            attention: "Attention", caution: "Caution", danger: "Danger", warning: "Warning", fastpath: "Fast path", other: "Note"
-        },
-        es: {
-            search: "Buscar", related: "Enlaces relacionados", toggle: "Mostrar u ocultar el contenido", home: "Página de inicio",
-            note: "Nota", tip: "Consejo", important: "Importante", remember: "Recordar", restriction: "Restricción",
-            attention: "Atención", caution: "Precaución", danger: "Peligro", warning: "Advertencia", fastpath: "Vía rápida", other: "Nota"
-        },
-        fr: {
-            search: "Rechercher", related: "Liens connexes", toggle: "Afficher ou masquer le sommaire", home: "Page d'accueil",
-            note: "Remarque", tip: "Astuce", important: "Important", remember: "À retenir", restriction: "Restriction",
-            attention: "Attention", caution: "Précaution", danger: "Danger", warning: "Avertissement", fastpath: "Accès rapide", other: "Remarque"
-        },
-        de: {
-            search: "Suchen", related: "Verwandte Links", toggle: "Inhalt ein- oder ausblenden", home: "Startseite",
-            note: "Hinweis", tip: "Tipp", important: "Wichtig", remember: "Merken", restriction: "Einschränkung",
-            attention: "Achtung", caution: "Vorsicht", danger: "Gefahr", warning: "Warnung", fastpath: "Schnellzugriff", other: "Hinweis"
-        }
-    };
+    private static readonly OWN_DIRECTORY: string = join(dirname(fileURLToPath(import.meta.url)), "..", "i18n");
 
+    private static readonly OWN_CACHE: Map<string, I18n> = new Map<string, I18n>();
     private static readonly CACHE: Map<string, I18n> = new Map<string, I18n>();
 
     static get(lang: string, key: string): string {
@@ -63,25 +45,34 @@ export class Messages {
             }
             return Messages.i18n("en").getString("GeneratedListTopicBuilder", shared);
         }
-        const code: string = lang.split(/[-_]/)[0].toLowerCase();
-        return Messages.OWN[code]?.[key] ?? Messages.OWN["en"][key] ?? key;
+        return Messages.own(lang, key) ?? Messages.own("en", key) ?? key;
     }
 
     static has(key: string): boolean {
-        return Messages.SHARED.has(key) || Messages.OWN["en"][key] !== undefined;
+        return Messages.SHARED.has(key) || Messages.own("en", key) !== undefined;
+    }
+
+    private static own(lang: string, key: string): string | undefined {
+        const value: string = Messages.load(Messages.OWN_CACHE, Messages.OWN_DIRECTORY, "typeswebhelp", lang).getString("Messages", key);
+        return value.startsWith("!") ? undefined : value;
     }
 
     private static i18n(lang: string): I18n {
-        const code: string = Messages.resolve(lang);
-        let i18n: I18n | undefined = Messages.CACHE.get(code);
+        return Messages.load(Messages.CACHE, DiagnosticLog.I18N_DIRECTORY, "typesditac", lang);
+    }
+
+    private static load(cache: Map<string, I18n>, directory: string, prefix: string, lang: string): I18n {
+        const code: string = Messages.resolve(lang, directory, prefix);
+        const key: string = directory + "|" + code;
+        let i18n: I18n | undefined = cache.get(key);
         if (i18n === undefined) {
-            i18n = I18n.load(DiagnosticLog.I18N_DIRECTORY, "typesditac", code);
-            Messages.CACHE.set(code, i18n);
+            i18n = I18n.load(directory, prefix, code);
+            cache.set(key, i18n);
         }
         return i18n;
     }
 
-    private static resolve(lang: string): string {
+    private static resolve(lang: string, directory: string, prefix: string): string {
         const normalized: string = lang.replace("_", "-");
         const primary: string = normalized.split("-")[0].toLowerCase();
         const candidates: string[] = [normalized, primary];
@@ -91,7 +82,7 @@ export class Messages {
             candidates.unshift("sr-Latn");
         }
         for (const candidate of candidates) {
-            if (existsSync(join(DiagnosticLog.I18N_DIRECTORY, "typesditac_" + candidate + ".json"))) {
+            if (existsSync(join(directory, prefix + "_" + candidate + ".json"))) {
                 return candidate;
             }
         }

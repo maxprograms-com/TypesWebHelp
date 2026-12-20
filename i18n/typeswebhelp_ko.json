@@ -1,0 +1,24 @@
+{
+    "Messages": {
+        "search": "검색",
+        "searchhint": "도움말 검색",
+        "noresults": "결과가 없습니다",
+        "results": "결과",
+        "related": "관련 링크",
+        "toggle": "목차 표시 또는 숨기기",
+        "home": "홈 페이지",
+        "note": "참고",
+        "tip": "팁",
+        "important": "중요",
+        "remember": "기억하기",
+        "restriction": "제한 사항",
+        "attention": "주의",
+        "caution": "주의",
+        "danger": "위험",
+        "warning": "경고",
+        "fastpath": "빠른 경로",
+        "notice": "알림",
+        "trouble": "문제",
+        "other": "참고"
+    }
+}

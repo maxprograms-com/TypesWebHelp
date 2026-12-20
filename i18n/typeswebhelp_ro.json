@@ -1,0 +1,24 @@
+{
+    "Messages": {
+        "search": "Căutare",
+        "searchhint": "Căutare în ajutor",
+        "noresults": "Nu s-au găsit rezultate",
+        "results": "Rezultate",
+        "related": "Legături conexe",
+        "toggle": "Afișează sau ascunde cuprinsul",
+        "home": "Pagina de start",
+        "note": "Notă",
+        "tip": "Sfat",
+        "important": "Important",
+        "remember": "Reține",
+        "restriction": "Restricție",
+        "attention": "Atenție",
+        "caution": "Precauție",
+        "danger": "Pericol",
+        "warning": "Avertisment",
+        "fastpath": "Cale rapidă",
+        "notice": "Anunț",
+        "trouble": "Problemă",
+        "other": "Notă"
+    }
+}

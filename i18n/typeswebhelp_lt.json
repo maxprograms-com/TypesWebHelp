@@ -1,0 +1,24 @@
+{
+    "Messages": {
+        "search": "Ieškoti",
+        "searchhint": "Ieškoti žinyne",
+        "noresults": "Rezultatų nerasta",
+        "results": "Rezultatai",
+        "related": "Susijusios nuorodos",
+        "toggle": "Rodyti arba slėpti turinį",
+        "home": "Pagrindinis puslapis",
+        "note": "Pastaba",
+        "tip": "Patarimas",
+        "important": "Svarbu",
+        "remember": "Atminkite",
+        "restriction": "Apribojimas",
+        "attention": "Dėmesio",
+        "caution": "Atsargiai",
+        "danger": "Pavojus",
+        "warning": "Įspėjimas",
+        "fastpath": "Greitasis kelias",
+        "notice": "Pranešimas",
+        "trouble": "Problema",
+        "other": "Pastaba"
+    }
+}

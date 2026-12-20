@@ -1,0 +1,24 @@
+{
+    "Messages": {
+        "search": "Ara",
+        "searchhint": "Yardımda ara",
+        "noresults": "Sonuç bulunamadı",
+        "results": "Sonuçlar",
+        "related": "İlgili bağlantılar",
+        "toggle": "İçindekileri göster veya gizle",
+        "home": "Ana sayfa",
+        "note": "Not",
+        "tip": "İpucu",
+        "important": "Önemli",
+        "remember": "Unutmayın",
+        "restriction": "Kısıtlama",
+        "attention": "Dikkat",
+        "caution": "Uyarı",
+        "danger": "Tehlike",
+        "warning": "Uyarı",
+        "fastpath": "Kestirme yol",
+        "notice": "Bildirim",
+        "trouble": "Sorun",
+        "other": "Not"
+    }
+}

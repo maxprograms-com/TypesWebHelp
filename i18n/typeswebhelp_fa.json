@@ -1,0 +1,24 @@
+{
+    "Messages": {
+        "search": "جستجو",
+        "searchhint": "جستجو در راهنما",
+        "noresults": "نتیجه‌ای یافت نشد",
+        "results": "نتایج",
+        "related": "پیوندهای مرتبط",
+        "toggle": "نمایش یا پنهان کردن فهرست مطالب",
+        "home": "صفحه اصلی",
+        "note": "نکته",
+        "tip": "توصیه",
+        "important": "مهم",
+        "remember": "به خاطر بسپارید",
+        "restriction": "محدودیت",
+        "attention": "توجه",
+        "caution": "احتیاط",
+        "danger": "خطر",
+        "warning": "هشدار",
+        "fastpath": "مسیر سریع",
+        "notice": "اطلاعیه",
+        "trouble": "مشکل",
+        "other": "نکته"
+    }
+}

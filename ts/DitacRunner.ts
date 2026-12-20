@@ -32,10 +32,7 @@ export class DitacRunner {
             args.push("--ditaval", this.options.ditaval);
         }
         if (this.options.lang !== undefined) {
-            args.push("--lang", this.options.lang);
-        }
-        if (this.options.docLang !== undefined) {
-            args.push("--doc-lang", this.options.docLang);
+            args.push("--lang", this.options.lang, "--doc-lang", this.options.lang);
         }
         const messages: string[] = [];
         const originalLog: typeof console.log = console.log;

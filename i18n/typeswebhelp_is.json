@@ -1,0 +1,24 @@
+{
+    "Messages": {
+        "search": "Leita",
+        "searchhint": "Leita í hjálpinni",
+        "noresults": "Engar niðurstöður fundust",
+        "results": "Niðurstöður",
+        "related": "Tengdir tenglar",
+        "toggle": "Sýna eða fela efnisyfirlit",
+        "home": "Heimasíða",
+        "note": "Athugasemd",
+        "tip": "Ábending",
+        "important": "Mikilvægt",
+        "remember": "Mundu",
+        "restriction": "Takmörkun",
+        "attention": "Athygli",
+        "caution": "Varúð",
+        "danger": "Hætta",
+        "warning": "Viðvörun",
+        "fastpath": "Flýtileið",
+        "notice": "Tilkynning",
+        "trouble": "Vandamál",
+        "other": "Athugasemd"
+    }
+}

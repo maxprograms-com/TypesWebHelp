@@ -1,0 +1,24 @@
+{
+    "Messages": {
+        "search": "検索",
+        "searchhint": "ヘルプを検索",
+        "noresults": "結果が見つかりません",
+        "results": "検索結果",
+        "related": "関連リンク",
+        "toggle": "目次の表示/非表示",
+        "home": "ホームページ",
+        "note": "注",
+        "tip": "ヒント",
+        "important": "重要",
+        "remember": "覚えておく",
+        "restriction": "制限",
+        "attention": "注意",
+        "caution": "注意",
+        "danger": "危険",
+        "warning": "警告",
+        "fastpath": "クイックパス",
+        "notice": "お知らせ",
+        "trouble": "トラブル",
+        "other": "注"
+    }
+}

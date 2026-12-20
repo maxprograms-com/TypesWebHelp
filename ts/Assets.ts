@@ -211,6 +211,197 @@ export class Assets {
         }
     });
 
+    function initSearch(index) {
+        var buckets = 32;
+        var limit = 100;
+        var panel = document.getElementById("panel-search");
+        var input = document.createElement("input");
+        input.type = "search";
+        input.id = "search-input";
+        input.placeholder = index.labels.hint;
+        input.setAttribute("aria-label", index.labels.search);
+        var status = document.createElement("div");
+        status.id = "search-status";
+        status.setAttribute("aria-live", "polite");
+        var list = document.createElement("ul");
+        list.id = "search-results";
+        panel.appendChild(input);
+        panel.appendChild(status);
+        panel.appendChild(list);
+        var shards = {};
+        var waiting = {};
+        var serial = 0;
+        var cjk = "\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}";
+        var cjkParts = new RegExp("[" + cjk + "]+|[^" + cjk + "]+", "gu");
+        var cjkRun = new RegExp("^[" + cjk + "]+$", "u");
+
+        window.WebHelpSearchShard = function (bucket, data) {
+            shards[bucket] = data;
+            var callbacks = waiting[bucket] || [];
+            delete waiting[bucket];
+            for (var i = 0; i < callbacks.length; i++) {
+                callbacks[i]();
+            }
+        };
+
+        function load(bucket, callback) {
+            if (shards[bucket]) {
+                callback();
+                return;
+            }
+            if (index.buckets.indexOf(bucket) < 0) {
+                shards[bucket] = {};
+                callback();
+                return;
+            }
+            if (waiting[bucket]) {
+                waiting[bucket].push(callback);
+                return;
+            }
+            waiting[bucket] = [callback];
+            var script = document.createElement("script");
+            script.src = "search/s" + bucket + ".js";
+            script.onerror = function () {
+                window.WebHelpSearchShard(bucket, {});
+            };
+            document.head.appendChild(script);
+        }
+
+        function fold(text) {
+            return text.normalize("NFD")
+                .replace(/(?<![\p{Script=Hiragana}\p{Script=Katakana}])\p{M}/gu, "")
+                .normalize("NFC")
+                .toLowerCase()
+                .replace(/\u00df/g, "ss");
+        }
+
+        function parse(query) {
+            var result = [];
+            var words = fold(query).split(/[^\p{L}\p{N}\p{M}'\u2019]+/u);
+            for (var i = 0; i < words.length; i++) {
+                var word = words[i].replace(/^['\u2019]+|['\u2019]+$/g, "");
+                var parts = word.match(cjkParts) || [];
+                for (var j = 0; j < parts.length; j++) {
+                    var part = parts[j];
+                    if (!cjkRun.test(part)) {
+                        result.push({ text: part, exact: false });
+                        continue;
+                    }
+                    var characters = Array.from(part);
+                    if (characters.length === 1) {
+                        result.push({ text: part, exact: false });
+                        continue;
+                    }
+                    for (var k = 0; k < characters.length - 1; k++) {
+                        result.push({ text: characters[k] + characters[k + 1], exact: true });
+                    }
+                }
+            }
+            return result;
+        }
+
+        function scoreTerm(term) {
+            var scores = {};
+            var shard = shards[term.text.codePointAt(0) % buckets] || {};
+            var keys = term.exact ? (Object.prototype.hasOwnProperty.call(shard, term.text) ? [term.text] : []) : Object.keys(shard);
+            for (var i = 0; i < keys.length; i++) {
+                if (!term.exact && keys[i].indexOf(term.text) !== 0) {
+                    continue;
+                }
+                var posting = shard[keys[i]];
+                for (var b = 0; b < posting[0].length; b++) {
+                    scores[posting[0][b]] = Math.max(scores[posting[0][b]] || 0, 1);
+                }
+                for (var t = 0; t < posting[1].length; t++) {
+                    scores[posting[1][t]] = Math.max(scores[posting[1][t]] || 0, 10);
+                }
+            }
+            return scores;
+        }
+
+        function combine(terms) {
+            var total = null;
+            for (var i = 0; i < terms.length; i++) {
+                var scores = scoreTerm(terms[i]);
+                if (total === null) {
+                    total = scores;
+                    continue;
+                }
+                var next = {};
+                for (var page in total) {
+                    if (Object.prototype.hasOwnProperty.call(scores, page)) {
+                        next[page] = total[page] + scores[page];
+                    }
+                }
+                total = next;
+            }
+            var hits = [];
+            for (var key in total || {}) {
+                hits.push({ page: Number(key), score: total[key] });
+            }
+            hits.sort(function (a, b) {
+                return b.score - a.score || a.page - b.page;
+            });
+            return hits;
+        }
+
+        function render(hits) {
+            list.textContent = "";
+            if (hits.length === 0) {
+                status.textContent = index.labels.none;
+                return;
+            }
+            status.textContent = index.labels.results + ": " + hits.length;
+            for (var i = 0; i < hits.length && i < limit; i++) {
+                var page = index.pages[hits[i].page];
+                var li = document.createElement("li");
+                var link = document.createElement("a");
+                link.href = page[0];
+                link.textContent = page[1];
+                link.addEventListener("click", function (event) {
+                    event.preventDefault();
+                    show(this.getAttribute("href"));
+                });
+                li.appendChild(link);
+                if (page[2]) {
+                    var snippet = document.createElement("div");
+                    snippet.className = "search-snippet";
+                    snippet.textContent = page[2];
+                    li.appendChild(snippet);
+                }
+                list.appendChild(li);
+            }
+        }
+
+        function search() {
+            var current = ++serial;
+            var terms = parse(input.value);
+            if (terms.length === 0) {
+                list.textContent = "";
+                status.textContent = "";
+                return;
+            }
+            var pending = terms.length;
+            for (var i = 0; i < terms.length; i++) {
+                load(terms[i].text.codePointAt(0) % buckets, function () {
+                    pending--;
+                    if (pending === 0 && current === serial) {
+                        render(combine(terms));
+                    }
+                });
+            }
+        }
+
+        input.addEventListener("input", search);
+        document.getElementById("tab-search").addEventListener("click", function () {
+            input.focus();
+        });
+    }
+
+    if (window.WebHelpSearchIndex) {
+        initSearch(window.WebHelpSearchIndex);
+    }
+
     var tabs = document.querySelectorAll("#tabs [role=tab]");
     for (var t = 0; t < tabs.length; t++) {
         tabs[t].addEventListener("click", function () {

@@ -17,9 +17,9 @@ export interface WebHelpOptions {
     catalog?: string;
     ditaval?: string;
     lang?: string;
-    docLang?: string;
     single?: boolean;
     clean?: boolean;
+    search?: boolean;
 }
 
 export interface WebHelpResult {

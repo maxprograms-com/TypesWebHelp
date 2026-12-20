@@ -1,0 +1,24 @@
+{
+    "Messages": {
+        "search": "Tìm kiếm",
+        "searchhint": "Tìm trong trợ giúp",
+        "noresults": "Không tìm thấy kết quả",
+        "results": "Kết quả",
+        "related": "Liên kết liên quan",
+        "toggle": "Hiện hoặc ẩn mục lục",
+        "home": "Trang chủ",
+        "note": "Ghi chú",
+        "tip": "Mẹo",
+        "important": "Quan trọng",
+        "remember": "Hãy nhớ",
+        "restriction": "Hạn chế",
+        "attention": "Chú ý",
+        "caution": "Thận trọng",
+        "danger": "Nguy hiểm",
+        "warning": "Cảnh báo",
+        "fastpath": "Lối tắt",
+        "notice": "Thông báo",
+        "trouble": "Sự cố",
+        "other": "Ghi chú"
+    }
+}

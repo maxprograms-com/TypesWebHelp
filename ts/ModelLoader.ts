@@ -21,15 +21,13 @@ export class ModelLoader {
 
     private workDir: string;
     private uiLang: string;
-    private docLang: string | undefined;
     private mapName: string;
     private pages: Map<string, Page> = new Map<string, Page>();
     private lists: GeneratedLists = new GeneratedLists();
 
-    constructor(workDir: string, mapPath: string, uiLang: string, docLang: string | undefined) {
+    constructor(workDir: string, mapPath: string, uiLang: string) {
         this.workDir = workDir;
         this.uiLang = uiLang;
-        this.docLang = docLang;
         this.mapName = basename(mapPath, extname(mapPath));
     }
 
@@ -79,7 +77,7 @@ export class ModelLoader {
         if (home === undefined && ordered.length > 0) {
             home = ordered[0];
         }
-        const lang: string = this.docLang ?? ordered.find((page: Page): boolean => page.lang.length > 0)?.lang ?? this.uiLang;
+        const lang: string = ordered.find((page: Page): boolean => page.lang.length > 0)?.lang ?? this.uiLang;
         const glossary: Page[] = ordered.filter((page: Page): boolean => page.topics.length > 0 && ModelLoader.hasToken(page.topics[0], "glossentry/glossentry"));
         return new PageModel(title, lang, ordered, toc, home, this.lists, titlePage, glossary);
     }

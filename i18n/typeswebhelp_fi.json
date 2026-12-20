@@ -1,0 +1,24 @@
+{
+    "Messages": {
+        "search": "Haku",
+        "searchhint": "Hae ohjeesta",
+        "noresults": "Tuloksia ei löytynyt",
+        "results": "Tulokset",
+        "related": "Aiheeseen liittyvät linkit",
+        "toggle": "Näytä tai piilota sisältö",
+        "home": "Etusivu",
+        "note": "Huomautus",
+        "tip": "Vinkki",
+        "important": "Tärkeää",
+        "remember": "Muista",
+        "restriction": "Rajoitus",
+        "attention": "Huomio",
+        "caution": "Varoitus",
+        "danger": "Vaara",
+        "warning": "Varoitus",
+        "fastpath": "Pikareitti",
+        "notice": "Ilmoitus",
+        "trouble": "Ongelma",
+        "other": "Huomautus"
+    }
+}

@@ -722,20 +722,15 @@ export class Html5Writer {
             }
             seen.add(href);
             let text: string = "";
-            let description: string = "";
             for (const child of link.getChildren()) {
-                const key: string = Html5Writer.keyOf(Html5Writer.tokens(child));
                 if (child.getName() === "linktext" || Html5Writer.tokens(child).includes("topic/linktext")) {
                     text = this.children(child, context);
-                } else if (key === "topic/desc") {
-                    description = this.children(child, context);
                 }
             }
             const external: boolean = Html5Writer.isExternal(href);
             items += "<li><a href=\"" + Html5Writer.escapeAttribute(this.rewrite(href, context)) + "\"" +
                 (external ? " target=\"_blank\" rel=\"noopener\"" : "") + ">" +
-                (text.trim().length > 0 ? text : Html5Writer.escapeText(href)) + "</a>" +
-                (description.length > 0 ? " <span class=\"desc\">" + description + "</span>" : "") + "</li>";
+                (text.trim().length > 0 ? text : Html5Writer.escapeText(href)) + "</a></li>";
         }
         if (items.length === 0) {
             return "";
@@ -779,6 +774,10 @@ export class Html5Writer {
             if (value !== undefined && /^\d+(\.\d+)?$/.test(value)) {
                 size += " " + name + "=\"" + value + "\"";
             }
+        }
+        const scale: string | undefined = element.getAttribute("scale")?.getValue();
+        if (size.length === 0 && scale !== undefined && /^\d+(\.\d+)?$/.test(scale) && Number(scale) > 0) {
+            size = " style=\"zoom:" + Number(scale) / 100 + "\"";
         }
         return "<img src=\"" + Html5Writer.escapeAttribute(this.rewrite(href, context)) + "\" alt=\"" + Html5Writer.escapeAttribute(alt) + "\"" +
             size + (classes.length > 0 ? " class=\"" + classes.join(" ") + "\"" : "") + ">";

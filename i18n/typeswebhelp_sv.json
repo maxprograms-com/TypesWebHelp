@@ -1,0 +1,24 @@
+{
+    "Messages": {
+        "search": "Sök",
+        "searchhint": "Sök i hjälpen",
+        "noresults": "Inga resultat hittades",
+        "results": "Resultat",
+        "related": "Relaterade länkar",
+        "toggle": "Visa eller dölj innehållet",
+        "home": "Startsida",
+        "note": "Obs!",
+        "tip": "Tips",
+        "important": "Viktigt",
+        "remember": "Kom ihåg",
+        "restriction": "Begränsning",
+        "attention": "Observera",
+        "caution": "Varning",
+        "danger": "Fara",
+        "warning": "Varning",
+        "fastpath": "Genväg",
+        "notice": "Meddelande",
+        "trouble": "Problem",
+        "other": "Obs!"
+    }
+}

@@ -1,0 +1,24 @@
+{
+    "Messages": {
+        "search": "Hledat",
+        "searchhint": "Hledat v nápovědě",
+        "noresults": "Nebyly nalezeny žádné výsledky",
+        "results": "Výsledky",
+        "related": "Související odkazy",
+        "toggle": "Zobrazit nebo skrýt obsah",
+        "home": "Domovská stránka",
+        "note": "Poznámka",
+        "tip": "Tip",
+        "important": "Důležité",
+        "remember": "Pamatujte",
+        "restriction": "Omezení",
+        "attention": "Pozor",
+        "caution": "Upozornění",
+        "danger": "Nebezpečí",
+        "warning": "Varování",
+        "fastpath": "Rychlá cesta",
+        "notice": "Oznámení",
+        "trouble": "Problém",
+        "other": "Poznámka"
+    }
+}

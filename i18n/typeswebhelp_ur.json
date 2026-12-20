@@ -1,0 +1,24 @@
+{
+    "Messages": {
+        "search": "تلاش",
+        "searchhint": "مدد میں تلاش کریں",
+        "noresults": "کوئی نتیجہ نہیں ملا",
+        "results": "نتائج",
+        "related": "متعلقہ روابط",
+        "toggle": "فہرستِ مضامین دکھائیں یا چھپائیں",
+        "home": "ہوم صفحہ",
+        "note": "نوٹ",
+        "tip": "مشورہ",
+        "important": "اہم",
+        "remember": "یاد رکھیں",
+        "restriction": "پابندی",
+        "attention": "توجہ",
+        "caution": "احتیاط",
+        "danger": "خطرہ",
+        "warning": "انتباہ",
+        "fastpath": "تیز راستہ",
+        "notice": "اطلاع",
+        "trouble": "مسئلہ",
+        "other": "نوٹ"
+    }
+}

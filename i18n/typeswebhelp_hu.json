@@ -1,0 +1,24 @@
+{
+    "Messages": {
+        "search": "Keresés",
+        "searchhint": "Keresés a súgóban",
+        "noresults": "Nincs találat",
+        "results": "Találatok",
+        "related": "Kapcsolódó hivatkozások",
+        "toggle": "Tartalom megjelenítése vagy elrejtése",
+        "home": "Kezdőlap",
+        "note": "Megjegyzés",
+        "tip": "Tipp",
+        "important": "Fontos",
+        "remember": "Ne feledje",
+        "restriction": "Korlátozás",
+        "attention": "Figyelem",
+        "caution": "Vigyázat",
+        "danger": "Veszély",
+        "warning": "Figyelmeztetés",
+        "fastpath": "Gyorsút",
+        "notice": "Értesítés",
+        "trouble": "Hiba",
+        "other": "Megjegyzés"
+    }
+}

@@ -1,0 +1,24 @@
+{
+    "Messages": {
+        "search": "Cerca",
+        "searchhint": "Cerca nella guida",
+        "noresults": "Nessun risultato trovato",
+        "results": "Risultati",
+        "related": "Collegamenti correlati",
+        "toggle": "Mostra o nascondi il sommario",
+        "home": "Pagina iniziale",
+        "note": "Nota",
+        "tip": "Suggerimento",
+        "important": "Importante",
+        "remember": "Ricorda",
+        "restriction": "Restrizione",
+        "attention": "Attenzione",
+        "caution": "Cautela",
+        "danger": "Pericolo",
+        "warning": "Avvertenza",
+        "fastpath": "Percorso rapido",
+        "notice": "Avviso",
+        "trouble": "Problema",
+        "other": "Nota"
+    }
+}

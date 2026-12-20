@@ -1,0 +1,24 @@
+{
+    "Messages": {
+        "search": "Pesquisar",
+        "searchhint": "Pesquisar na ajuda",
+        "noresults": "Nenhum resultado encontrado",
+        "results": "Resultados",
+        "related": "Links relacionados",
+        "toggle": "Mostrar ou ocultar o conteúdo",
+        "home": "Página inicial",
+        "note": "Nota",
+        "tip": "Dica",
+        "important": "Importante",
+        "remember": "Lembre-se",
+        "restriction": "Restrição",
+        "attention": "Atenção",
+        "caution": "Cuidado",
+        "danger": "Perigo",
+        "warning": "Aviso",
+        "fastpath": "Caminho rápido",
+        "notice": "Aviso",
+        "trouble": "Problema",
+        "other": "Nota"
+    }
+}

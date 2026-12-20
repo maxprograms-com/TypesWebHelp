@@ -1,0 +1,24 @@
+{
+    "Messages": {
+        "search": "Søk",
+        "searchhint": "Søk i hjelpa",
+        "noresults": "Fann ingen resultat",
+        "results": "Resultat",
+        "related": "Relaterte lenkjer",
+        "toggle": "Vis eller skjul innhaldet",
+        "home": "Startside",
+        "note": "Merknad",
+        "tip": "Tips",
+        "important": "Viktig",
+        "remember": "Hugs",
+        "restriction": "Avgrensing",
+        "attention": "Obs",
+        "caution": "Forsiktig",
+        "danger": "Fare",
+        "warning": "Åtvaring",
+        "fastpath": "Snarveg",
+        "notice": "Melding",
+        "trouble": "Problem",
+        "other": "Merknad"
+    }
+}

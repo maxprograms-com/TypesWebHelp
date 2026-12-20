@@ -1,0 +1,24 @@
+{
+    "Messages": {
+        "search": "Traži",
+        "searchhint": "Pretraži pomoć",
+        "noresults": "Nema rezultata",
+        "results": "Rezultati",
+        "related": "Povezane veze",
+        "toggle": "Prikaži ili sakrij sadržaj",
+        "home": "Početna stranica",
+        "note": "Napomena",
+        "tip": "Savjet",
+        "important": "Važno",
+        "remember": "Zapamtite",
+        "restriction": "Ograničenje",
+        "attention": "Pažnja",
+        "caution": "Oprez",
+        "danger": "Opasnost",
+        "warning": "Upozorenje",
+        "fastpath": "Brzi put",
+        "notice": "Obavijest",
+        "trouble": "Problem",
+        "other": "Napomena"
+    }
+}

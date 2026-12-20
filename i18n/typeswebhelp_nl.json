@@ -1,0 +1,24 @@
+{
+    "Messages": {
+        "search": "Zoeken",
+        "searchhint": "Zoeken in de help",
+        "noresults": "Geen resultaten gevonden",
+        "results": "Resultaten",
+        "related": "Gerelateerde links",
+        "toggle": "Inhoud tonen of verbergen",
+        "home": "Startpagina",
+        "note": "Opmerking",
+        "tip": "Tip",
+        "important": "Belangrijk",
+        "remember": "Onthoud",
+        "restriction": "Beperking",
+        "attention": "Let op",
+        "caution": "Voorzichtig",
+        "danger": "Gevaar",
+        "warning": "Waarschuwing",
+        "fastpath": "Snelle route",
+        "notice": "Mededeling",
+        "trouble": "Probleem",
+        "other": "Opmerking"
+    }
+}

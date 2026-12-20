@@ -1,0 +1,24 @@
+{
+    "Messages": {
+        "search": "Search",
+        "searchhint": "Search the help",
+        "noresults": "No results found",
+        "results": "Results",
+        "related": "Related links",
+        "toggle": "Show or hide the contents",
+        "home": "Home page",
+        "note": "Note",
+        "tip": "Tip",
+        "important": "Important",
+        "remember": "Remember",
+        "restriction": "Restriction",
+        "attention": "Attention",
+        "caution": "Caution",
+        "danger": "Danger",
+        "warning": "Warning",
+        "fastpath": "Fast path",
+        "notice": "Notice",
+        "trouble": "Trouble",
+        "other": "Note"
+    }
+}

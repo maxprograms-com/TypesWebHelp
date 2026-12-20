@@ -1,0 +1,24 @@
+{
+    "Messages": {
+        "search": "חיפוש",
+        "searchhint": "חיפוש בעזרה",
+        "noresults": "לא נמצאו תוצאות",
+        "results": "תוצאות",
+        "related": "קישורים קשורים",
+        "toggle": "הצגה או הסתרה של התוכן",
+        "home": "דף הבית",
+        "note": "הערה",
+        "tip": "טיפ",
+        "important": "חשוב",
+        "remember": "זכור",
+        "restriction": "הגבלה",
+        "attention": "תשומת לב",
+        "caution": "זהירות",
+        "danger": "סכנה",
+        "warning": "אזהרה",
+        "fastpath": "נתיב מהיר",
+        "notice": "הודעה",
+        "trouble": "בעיה",
+        "other": "הערה"
+    }
+}

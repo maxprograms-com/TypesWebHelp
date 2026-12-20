@@ -1,0 +1,24 @@
+{
+    "Messages": {
+        "search": "Otsi",
+        "searchhint": "Otsi spikrist",
+        "noresults": "Tulemusi ei leitud",
+        "results": "Tulemused",
+        "related": "Seotud lingid",
+        "toggle": "Kuva või peida sisukord",
+        "home": "Avaleht",
+        "note": "Märkus",
+        "tip": "Näpunäide",
+        "important": "Oluline",
+        "remember": "Pea meeles",
+        "restriction": "Piirang",
+        "attention": "Tähelepanu",
+        "caution": "Ettevaatust",
+        "danger": "Oht",
+        "warning": "Hoiatus",
+        "fastpath": "Kiirtee",
+        "notice": "Teade",
+        "trouble": "Probleem",
+        "other": "Märkus"
+    }
+}

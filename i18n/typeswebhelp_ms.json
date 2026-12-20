@@ -1,0 +1,24 @@
+{
+    "Messages": {
+        "search": "Cari",
+        "searchhint": "Cari dalam bantuan",
+        "noresults": "Tiada hasil ditemui",
+        "results": "Hasil",
+        "related": "Pautan berkaitan",
+        "toggle": "Tunjuk atau sembunyi kandungan",
+        "home": "Halaman utama",
+        "note": "Nota",
+        "tip": "Petua",
+        "important": "Penting",
+        "remember": "Ingat",
+        "restriction": "Sekatan",
+        "attention": "Perhatian",
+        "caution": "Awas",
+        "danger": "Bahaya",
+        "warning": "Amaran",
+        "fastpath": "Laluan pantas",
+        "notice": "Notis",
+        "trouble": "Masalah",
+        "other": "Nota"
+    }
+}

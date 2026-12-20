@@ -1,0 +1,24 @@
+{
+    "Messages": {
+        "search": "Søg",
+        "searchhint": "Søg i hjælpen",
+        "noresults": "Ingen resultater fundet",
+        "results": "Resultater",
+        "related": "Relaterede links",
+        "toggle": "Vis eller skjul indholdet",
+        "home": "Startside",
+        "note": "Bemærk",
+        "tip": "Tip",
+        "important": "Vigtigt",
+        "remember": "Husk",
+        "restriction": "Begrænsning",
+        "attention": "Opmærksomhed",
+        "caution": "Forsigtig",
+        "danger": "Fare",
+        "warning": "Advarsel",
+        "fastpath": "Genvej",
+        "notice": "Meddelelse",
+        "trouble": "Problem",
+        "other": "Bemærk"
+    }
+}
