@@ -131,6 +131,7 @@ export class Html5Writer {
     private shellName: string;
     private hasCustomCss: boolean;
     private single: boolean;
+    private imagemaps: number = 0;
     private pagesByFile: Map<string, Page> = new Map<string, Page>();
 
     constructor(model: PageModel, uiLang: string, shellName: string, hasCustomCss: boolean, single: boolean = false) {
@@ -783,15 +784,49 @@ export class Html5Writer {
             size + (classes.length > 0 ? " class=\"" + classes.join(" ") + "\"" : "") + ">";
     }
 
+    private area(element: XMLElement, context: RenderContext): string {
+        let shape: string = "";
+        let coords: string = "";
+        let href: string | undefined;
+        let alt: string = "";
+        for (const child of element.getChildren()) {
+            const childTokens: string[] = Html5Writer.tokens(child);
+            if (childTokens.includes("ut-d/shape")) {
+                shape = Page.textOf(child);
+            } else if (childTokens.includes("ut-d/coords")) {
+                coords = Page.textOf(child).replace(/\s+/g, "");
+            } else if (childTokens.includes("topic/xref")) {
+                href = child.getAttribute("href")?.getValue();
+                alt = Page.textOf(child);
+            }
+        }
+        if (!/^(rect|circle|poly|default)$/.test(shape) || !/^[0-9.,]*$/.test(coords)) {
+            return "";
+        }
+        const link: string = href === undefined ? " nohref" : " href=\"" + Html5Writer.escapeAttribute(this.rewrite(href, context)) + "\"" +
+            (Html5Writer.isExternal(href) ? " target=\"_blank\" rel=\"noopener\"" : "");
+        return "<area shape=\"" + shape + "\" coords=\"" + coords + "\" alt=\"" + Html5Writer.escapeAttribute(alt) + "\"" + link + ">";
+    }
+
     private figure(element: XMLElement, tokens: string[], context: RenderContext): string {
+        const mapName: string | undefined = tokens.includes("ut-d/imagemap") ? "imagemap-" + (element.getAttribute("id")?.getValue() ?? String(this.imagemaps++)) : undefined;
+        const areas: string[] = [];
         let caption: string = "";
         let body: string = "";
         for (const child of element.getChildren()) {
-            if (Html5Writer.tokens(child).includes("topic/title")) {
+            const childTokens: string[] = Html5Writer.tokens(child);
+            if (mapName !== undefined && childTokens.includes("ut-d/area")) {
+                areas.push(this.area(child, context));
+            } else if (mapName !== undefined && childTokens.includes("topic/image")) {
+                body += this.image(child, childTokens, context).replace("<img ", "<img usemap=\"#" + Html5Writer.escapeAttribute(mapName) + "\" ");
+            } else if (childTokens.includes("topic/title")) {
                 caption = this.children(child, context);
             } else {
                 body += this.element(child, { ...context, parent: element });
             }
+        }
+        if (mapName !== undefined) {
+            body += "<map name=\"" + Html5Writer.escapeAttribute(mapName) + "\">" + areas.join("") + "</map>";
         }
         const centered: boolean = /<math[^>]*display="block"/.test(body) || /<img [^>]*class="[^"]*(align-center|break)/.test(body);
         return "<figure" + this.attributes(element, tokens, "figure", centered ? "centered" : "") + ">" + body +

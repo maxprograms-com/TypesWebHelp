@@ -379,6 +379,14 @@ body.page img[src$=".svg" i] {
     filter: var(--svg-filter);
 }
 
+body.page figure.imagemap {
+    overflow-x: auto;
+}
+
+body.page figure.imagemap img {
+    max-width: none;
+}
+
 body.page img.break, body.page img.align-center {
     display: block;
     margin: 0.8em auto;
