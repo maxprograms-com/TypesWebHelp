@@ -1,6 +1,6 @@
 # TypesWebHelp
 
-[![npm license](https://img.shields.io/npm/l/typeswebhelp)](LICENSE)
+[![npm version](https://img.shields.io/npm/v/typeswebhelp)](https://www.npmjs.com/package/typeswebhelp)[![npm license](https://img.shields.io/npm/l/typeswebhelp)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/implementation-native%20TypeScript-3178c6)](https://www.typescriptlang.org/)
 
 TypesWebHelp generates static web help from a DITA map. The output is plain HTML, CSS and JavaScript: a table of contents on the left, the topic on the right and full-text search, with no server and no runtime dependencies. It works when opened from the file system and when published on any web server.
