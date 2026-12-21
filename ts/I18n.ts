@@ -1,13 +1,14 @@
-/*
- * Portions Copyright (c) 2026 Maxprograms SAS. All rights reserved.
+/*******************************************************************************
+ * Copyright (c) 2026 Maxprograms.
  *
- * This Source Code Form is subject to the terms of the Mozilla Public
- * License, v. 2.0. If a copy of the MPL was not distributed with this
- * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ * This program and the accompanying materials
+ * are made available under the terms of the Eclipse Public License 1.0
+ * which accompanies this distribution, and is available at
+ * https://www.eclipse.org/org/documents/epl-v10.html
  *
- * This Source Code Form is "Incompatible With Secondary Licenses", as
- * defined by the Mozilla Public License, v. 2.0.
- */
+ * Contributors:
+ *     Maxprograms - initial API and implementation
+ *******************************************************************************/
 
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
