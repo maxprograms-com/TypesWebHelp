@@ -1,6 +1,6 @@
 {
   "name": "typeswebhelp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "productName": "TypesWebHelp",
   "description": "Web Help generator for DITA maps",
   "keywords": [
@@ -38,7 +38,7 @@
   },
   "dependencies": {
     "css-tree": "^3.1.0",
-    "typesditac": "file:../TypesDitac",
+    "typesditac": "^1.5.0",
     "typesxml": "^2.9.0"
   },
   "devDependencies": {
