@@ -80,7 +80,7 @@ export class WebHelpBuilder {
             rmSync(join(outputDir, "topics"), { recursive: true, force: true });
             const topicsDir: string = join(outputDir, "topics");
             mkdirSync(topicsDir, { recursive: true });
-            writeFileSync(join(assetsDir, "webhelp.js"), Assets.SCRIPT, "utf8");
+            copyFileSync(Assets.scriptPath(), join(assetsDir, "webhelp.js"));
             const writer: Html5Writer = new Html5Writer(model, uiLang, shellName, hasCustomCss);
             const pages: string[] = [];
             for (const page of model.pages) {
