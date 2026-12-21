@@ -10,9 +10,13 @@
  *     Maxprograms - initial API and implementation
  *******************************************************************************/
 
+import type { InputFormat } from "./InputKind.js";
+
 export interface WebHelpOptions {
     mapPath: string;
     outputDir: string;
+    format?: InputFormat;
+    chunkLevel?: number;
     css?: string;
     catalog?: string;
     ditaval?: string;

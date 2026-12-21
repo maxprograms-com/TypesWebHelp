@@ -13,5 +13,6 @@
 export { TypesWebHelpCommand } from "./typeswebhelp.js";
 export { WebHelpBuilder } from "./WebHelpBuilder.js";
 export type { WebHelpOptions, WebHelpResult } from "./WebHelpOptions.js";
+export type { InputFormat } from "./InputKind.js";
 export { Emitter } from "./Emitter.js";
 export { Page, PageModel, TocNode } from "./PageModel.js";

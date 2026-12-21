@@ -15,6 +15,7 @@
     --fg: #1f2328;
     --muted: #59636e;
     --accent: #0b5cad;
+    --heading: #2b6a9e;
     --border: #d1d9e0;
     --sidebar-bg: #f6f8fa;
     --selected-bg: #ddeeff;
@@ -31,6 +32,7 @@
         --fg: #e3e8ee;
         --muted: #9aa5b1;
         --accent: #6cb2ff;
+        --heading: #7fb4e6;
         --border: #2d353f;
         --sidebar-bg: #1a2027;
         --selected-bg: #20354d;
@@ -330,6 +332,10 @@ body.single .title-page {
     text-align: center;
 }
 
+body.single .title-page.docbook {
+    text-align: left;
+}
+
 body.single section.chunk ~ section.chunk {
     margin-top: 2.5rem;
     padding-top: 1rem;
@@ -356,6 +362,17 @@ body.page h1 {
     margin-top: 0.4em;
     padding-bottom: 0.25em;
     border-bottom: 1px solid var(--border);
+}
+
+body.page :is(h1, h2, h3, h4, h5, h6).title,
+body.page .note-label,
+body.page p.title,
+body.page p.label {
+    color: var(--heading);
+}
+
+body.page h1.title {
+    border-bottom-color: var(--heading);
 }
 
 body.page h2 { font-size: 1.45rem; }
@@ -393,8 +410,19 @@ body.page img.break, body.page img.align-center {
 }
 
 body.page pre, body.page code, body.page kbd, body.page samp {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", "Courier New", monospace;
     font-size: 0.9em;
+}
+
+body.page mark.search-hit {
+    background: #ffe58a;
+    color: #1f2328;
+    border-radius: 2px;
+}
+
+body.page pre {
+    font-size: 0.85rem;
+    line-height: 1.35;
 }
 
 body.page code, body.page kbd, body.page samp {
@@ -411,9 +439,10 @@ body.page pre {
     border: 1px solid var(--border);
 }
 
-body.page pre code {
+body.page pre :is(code, kbd, samp) {
     background: transparent;
     padding: 0;
+    font-size: 1em;
 }
 
 body.page table {
@@ -568,3 +597,90 @@ body.page .index-term {
 body.page .index-see, body.page .index-seealso {
     color: var(--muted);
 }
+
+h1.title > .number,
+h2.title > .number,
+h3.title > .number,
+h4.title > .number,
+h5.title > .number,
+h6.title > .number {
+    margin-right: 0.4em;
+}
+
+h1.title > .number::after,
+h2.title > .number::after,
+h3.title > .number::after,
+h4.title > .number::after,
+h5.title > .number::after,
+h6.title > .number::after {
+    content: ".";
+}
+
+body.page p.title {
+    font-weight: 700;
+    margin: 1em 0 0.4em;
+}
+
+body.page .menuchoice > :is(.guimenu, .guisubmenu, .guimenuitem) + :is(.guimenu, .guisubmenu, .guimenuitem)::before {
+    content: "\2192";
+    margin: 0 0.4em;
+}
+
+body.page .keycombo > kbd + kbd::before {
+    content: "+";
+    margin: 0 0.15em;
+}
+
+body.page .guilabel, body.page .guibutton, body.page .guimenu, body.page .guisubmenu, body.page .guimenuitem {
+    font-weight: 600;
+}
+
+body.page pre.literallayout {
+    white-space: pre-wrap;
+    font-family: inherit;
+    background: none;
+    padding: 0;
+}
+
+body.page .mediaobject .caption {
+    color: var(--muted);
+    font-size: 0.9em;
+    text-align: center;
+}
+
+body.page .equation {
+    margin: 1em 0;
+    text-align: center;
+}
+
+body.page dl.glossary-entry {
+    margin: 0 0 0.8em;
+}
+
+body.page :is(dl.variablelist, dl.glosslist, dl.glossary-entry) > dt {
+    font-weight: 600;
+}
+
+body.page :is(dl.variablelist, dl.glosslist, dl.glossary-entry) > dd {
+    margin: 0 0 0.4em 1.5rem;
+}
+
+body.page .attribution {
+    margin-top: 0.4em;
+    color: var(--muted);
+}
+
+body.page sup.footnote a {
+    text-decoration: none;
+}
+
+body.page section.footnotes {
+    margin-top: 2em;
+    font-size: 0.9em;
+    color: var(--muted);
+}
+
+body.page nav.page-toc {
+    margin-top: 1.5em;
+}
+

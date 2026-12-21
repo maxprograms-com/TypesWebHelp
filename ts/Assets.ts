@@ -19,6 +19,10 @@ export class Assets {
         return join(dirname(fileURLToPath(import.meta.url)), "..", "resources", "webhelp.css");
     }
 
+    static findPath(): string {
+        return join(dirname(fileURLToPath(import.meta.url)), "..", "resources", "find.js");
+    }
+
     static scriptPath(): string {
         return join(dirname(fileURLToPath(import.meta.url)), "..", "resources", "webhelp.js");
     }

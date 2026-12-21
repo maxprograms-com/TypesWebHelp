@@ -123,10 +123,20 @@
         }
     }
 
-    function show(path) {
+    var pendingFind = null;
+
+    frame.addEventListener("load", function () {
+        if (pendingFind !== null && frame.contentWindow !== null) {
+            frame.contentWindow.postMessage({ webhelpFind: pendingFind }, "*");
+        }
+        pendingFind = null;
+    });
+
+    function show(path, terms) {
         if (!isValid(path)) {
             return;
         }
+        pendingFind = terms || null;
         frame.src = path;
         select(path);
         updateHash(path);
@@ -351,7 +361,7 @@
                 link.textContent = page[1];
                 link.addEventListener("click", function (event) {
                     event.preventDefault();
-                    show(this.getAttribute("href"));
+                    show(this.getAttribute("href"), parse(input.value));
                 });
                 li.appendChild(link);
                 if (page[2]) {

@@ -33,14 +33,19 @@ export class Page {
     readonly topics: XMLElement[];
     readonly title: string;
     readonly lang: string;
+    readonly excluded: Set<XMLElement>;
+    readonly ignoredNames: Set<string>;
 
-    constructor(chunk: string, fileName: string, root: XMLElement, topics: XMLElement[], title: string, lang: string) {
+    constructor(chunk: string, fileName: string, root: XMLElement, topics: XMLElement[], title: string, lang: string,
+        excluded: Set<XMLElement> = new Set<XMLElement>(), ignoredNames: Set<string> = new Set<string>()) {
         this.chunk = chunk;
         this.fileName = fileName;
         this.root = root;
         this.topics = topics;
         this.title = title;
         this.lang = lang;
+        this.excluded = excluded;
+        this.ignoredNames = ignoredNames;
     }
 
     hasMarker(name: string): boolean {

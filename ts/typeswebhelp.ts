@@ -32,6 +32,8 @@ export class TypesWebHelpCommand {
                 single: { type: "boolean" },
                 clean: { type: "boolean" },
                 "no-search": { type: "boolean" },
+                format: { type: "string" },
+                "chunk-level": { type: "string" },
                 help: { type: "boolean", short: "h" }
             },
             allowPositionals: true
@@ -41,7 +43,17 @@ export class TypesWebHelpCommand {
             return;
         }
         if (positionals.length > 1) {
-            console.error("Only one DITAMAP file may be specified");
+            console.error("Only one input file may be specified");
+            process.exitCode = 1;
+            return;
+        }
+        if (values.format !== undefined && values.format !== "dita" && values.format !== "docbook") {
+            console.error("The format must be dita or docbook");
+            process.exitCode = 1;
+            return;
+        }
+        if (values["chunk-level"] !== undefined && !/^[1-9]$/.test(values["chunk-level"])) {
+            console.error("The chunk level must be a number from 1 to 9");
             process.exitCode = 1;
             return;
         }
@@ -55,6 +67,8 @@ export class TypesWebHelpCommand {
             const builder: WebHelpBuilder = new WebHelpBuilder({
                 mapPath: positionals[0],
                 outputDir: outputDir,
+                format: values.format,
+                chunkLevel: values["chunk-level"] === undefined ? undefined : Number(values["chunk-level"]),
                 css: values.css,
                 catalog: values.catalog,
                 ditaval: values.ditaval,
@@ -76,14 +90,17 @@ export class TypesWebHelpCommand {
 
     private static usage(): void {
         console.log("Usage:\n" +
-            "  typeswebhelp <map.ditamap> -o <output-dir> [options]\n\n" +
+            "  typeswebhelp <input-file> -o <output-dir> [options]\n\n" +
             "Required:\n" +
-            "  <map.ditamap>             DITA map to generate the web help from\n" +
+            "  <input-file>              DITA map or DocBook file to generate the web help from\n" +
             "  -o, --output-dir <dir>    Folder where the web help is written\n\n" +
             "Options:\n" +
             "  --css <file>              CSS file applied to the generated pages\n" +
             "  -c, --catalog <file>      XML catalog file\n" +
-            "  -v, --ditaval <file>      DITAVAL file for conditional processing\n" +
+            "  -v, --ditaval <file>      DITAVAL file for conditional processing (DITA)\n" +
+            "  --format <dita|docbook>   Input format (default: detected from the input file)\n" +
+            "  --chunk-level <n>         Levels of chapters and sections that become pages\n" +
+            "                            (DocBook, default: 2)\n" +
             "  -l, --lang <lang>         Language of the help\n" +
             "  --single                  Generate a single HTML file instead of a page per topic\n" +
             "  --clean                   Remove previous files from the output folder\n" +

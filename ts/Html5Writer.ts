@@ -12,9 +12,10 @@
 
 import { fileURLToPath } from "node:url";
 import { CData, Constants, DOMBuilder, SAXParser, TextNode, XMLElement, XMLNode } from "typesxml";
-import { Generator } from "./Generator.js";
 import { Messages } from "./Messages.js";
-import { GeneratedLists, IndexEntry, IndexSeeRef, ListItem, Page, PageModel, TocNode } from "./PageModel.js";
+import { PageFrame } from "./PageFrame.js";
+import { GeneratedLists, IndexEntry, IndexSeeRef, ListItem, Page, PageModel } from "./PageModel.js";
+import { PageWriter } from "./PageWriter.js";
 
 interface RenderContext {
     page: Page;
@@ -25,7 +26,7 @@ interface RenderContext {
     parent: XMLElement | undefined;
 }
 
-export class Html5Writer {
+export class Html5Writer extends PageWriter {
 
     private static readonly SIMPLE: Map<string, string[]> = new Map<string, string[]>([
         ["topic/p", ["p"]],
@@ -132,17 +133,14 @@ export class Html5Writer {
     private hasCustomCss: boolean;
     private single: boolean;
     private imagemaps: number = 0;
-    private pagesByFile: Map<string, Page> = new Map<string, Page>();
 
     constructor(model: PageModel, uiLang: string, shellName: string, hasCustomCss: boolean, single: boolean = false) {
+        super();
         this.model = model;
         this.uiLang = uiLang;
         this.shellName = shellName;
         this.hasCustomCss = hasCustomCss;
         this.single = single;
-        for (const page of model.pages) {
-            this.pagesByFile.set(page.fileName, page);
-        }
     }
 
     writeSingle(): string {
@@ -159,75 +157,17 @@ export class Html5Writer {
                 homeIndex = sections.length - 1;
             }
         }
-        const toc: string = this.singleToc();
-        sections.splice(homeIndex + 1, 0, toc);
-        let html: string = "<!DOCTYPE html>\n<html lang=\"" + Html5Writer.escapeAttribute(this.model.lang) + "\">\n<head>\n<meta charset=\"utf-8\">\n" +
-            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n" + Generator.meta() +
-            "<title>" + Html5Writer.escapeText(this.model.title) + "</title>\n" +
-            "<link rel=\"stylesheet\" href=\"assets/webhelp.css\">\n";
-        if (this.hasCustomCss) {
-            html += "<link rel=\"stylesheet\" href=\"assets/custom.css\">\n";
-        }
-        return html + "</head>\n<body class=\"page single\">\n<main>\n" + sections.join("\n") + "\n</main>\n</body>\n</html>\n";
-    }
-
-    private singleToc(): string {
-        if (this.model.toc.length === 0) {
-            return "";
-        }
-        return "<nav class=\"single-toc\"><h1>" + Html5Writer.escapeText(Messages.get(this.uiLang, "contents")) + "</h1>" +
-            this.tocList(this.model.toc) + "</nav>";
-    }
-
-    private tocList(nodes: TocNode[]): string {
-        let html: string = "<ul>";
-        for (const node of nodes) {
-            html += "<li><a href=\"" + Html5Writer.escapeAttribute(this.tocTarget(node.href)) + "\">" + Html5Writer.escapeText(node.title) + "</a>" +
-                (node.children.length > 0 ? this.tocList(node.children) : "") + "</li>";
-        }
-        return html + "</ul>";
-    }
-
-    private tocTarget(href: string): string {
-        const hash: number = href.indexOf("#");
-        if (hash >= 0) {
-            return href.substring(hash);
-        }
-        let name: string = href.replace(/^topics\//, "");
-        try {
-            name = decodeURIComponent(name);
-        } catch {
-            name = href.replace(/^topics\//, "");
-        }
-        const page: Page | undefined = this.pagesByFile.get(name);
-        return page === undefined ? "#" : "#" + Html5Writer.pageId(page);
-    }
-
-    private static pageId(page: Page): string {
-        return "page-" + page.fileName.replace(/\.html$/, "").replace(/[^A-Za-z0-9_-]/g, "_");
+        sections.splice(homeIndex + 1, 0, PageFrame.singleToc(this.model, this.uiLang));
+        return PageFrame.single(this.model, this.hasCustomCss, sections);
     }
 
     write(page: Page): string {
         const context: RenderContext = { page: page, depth: 1, inTopic: false, cols: [], head: false, parent: undefined };
-        const body: string = this.children(page.root, context);
-        const lang: string = page.lang.length > 0 ? page.lang : this.model.lang;
-        const location: string = "topics/" + encodeURIComponent(page.fileName);
-        const script: string = "(function(){var p=" + Html5Writer.jsString(location) + ";" +
-            "if(window.parent!==window){window.parent.postMessage({webhelpPage:p},\"*\");}" +
-            "else{location.replace(" + Html5Writer.jsString("../" + encodeURIComponent(this.shellName) + "#") + "+p);}})();";
-        let html: string = "<!DOCTYPE html>\n<html lang=\"" + Html5Writer.escapeAttribute(lang) + "\">\n<head>\n<meta charset=\"utf-8\">\n" +
-            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n" + Generator.meta() +
-            "<title>" + Html5Writer.escapeText(page.title.length > 0 ? page.title : this.model.title) + "</title>\n" +
-            "<link rel=\"stylesheet\" href=\"../assets/webhelp.css\">\n";
-        if (this.hasCustomCss) {
-            html += "<link rel=\"stylesheet\" href=\"../assets/custom.css\">\n";
-        }
-        html += "</head>\n<body class=\"page\">\n<main>\n" + body + "\n</main>\n<script>" + script + "</script>\n</body>\n</html>\n";
-        return html;
+        return PageFrame.page(this.model, page, this.shellName, this.hasCustomCss, this.children(page.root, context));
     }
 
-    private static jsString(value: string): string {
-        return JSON.stringify(value).replace(/</g, "\\u003c");
+    private static pageId(page: Page): string {
+        return PageFrame.pageId(page);
     }
 
     private static escapeText(text: string): string {

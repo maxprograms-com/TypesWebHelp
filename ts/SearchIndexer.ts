@@ -104,7 +104,7 @@ export class SearchIndexer {
             }
             const parts: string[] = [];
             for (const topic of page.topics) {
-                SearchIndexer.text(topic, parts);
+                SearchIndexer.text(topic, parts, page);
             }
             const text: string = parts.join(" ").replace(/\s+/g, " ").trim();
             if (text.length === 0) {
@@ -124,7 +124,7 @@ export class SearchIndexer {
         return page.lang.length > 0 ? page.lang : fallback;
     }
 
-    private static text(element: XMLElement, parts: string[]): void {
+    private static text(element: XMLElement, parts: string[], page: Page): void {
         for (const node of element.getContent()) {
             const type: number = node.getNodeType();
             if (type === Constants.TEXT_NODE) {
@@ -133,11 +133,12 @@ export class SearchIndexer {
                 parts.push((node as CData).getValue());
             } else if (type === Constants.ELEMENT_NODE) {
                 const child: XMLElement = node as XMLElement;
-                if (child.getName().startsWith("ditac:") || SearchIndexer.SKIPPED.some((token: string): boolean => ModelLoader.hasToken(child, token))) {
+                if (child.getName().startsWith("ditac:") || page.excluded.has(child) || page.ignoredNames.has(child.getName()) ||
+                    SearchIndexer.SKIPPED.some((token: string): boolean => ModelLoader.hasToken(child, token))) {
                     continue;
                 }
                 parts.push(" ");
-                SearchIndexer.text(child, parts);
+                SearchIndexer.text(child, parts, page);
                 parts.push(" ");
             }
         }

@@ -1,6 +1,6 @@
 {
   "name": "typeswebhelp",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "productName": "TypesWebHelp",
   "description": "Web Help generator for DITA maps",
   "keywords": [
@@ -23,6 +23,7 @@
     "typeswebhelp": "dist/typeswebhelp.js"
   },
   "files": [
+    "catalog",
     "dist",
     "i18n",
     "resources"
